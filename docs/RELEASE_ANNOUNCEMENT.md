@@ -11,6 +11,6 @@ Desktop Shortcut Manager adds application icons to your desktop without writing 
 - No registration
 - Donations optional
 
-GitHub: https://github.com/RonZApter/desktop-shortcut-manager  
-Issues: https://github.com/RonZApter/desktop-shortcut-manager/issues  
+GitHub: https://github.com/RonZApter/linux-desktop-shortcut-easy  
+Issues: https://github.com/RonZApter/linux-desktop-shortcut-easy/issues  
 Sponsors: https://github.com/sponsors/RonZApter

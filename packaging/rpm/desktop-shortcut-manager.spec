@@ -3,7 +3,7 @@ Version:        1.0.0
 Release:        1%{?dist}
 Summary:        Create and manage Linux desktop shortcuts
 License:        MIT
-URL:            https://github.com/RonZApter/desktop-shortcut-manager
+URL:            https://github.com/RonZApter/linux-desktop-shortcut-easy
 Source0:        %{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  python3-devel

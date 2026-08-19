@@ -11,7 +11,7 @@ DESCRIPTION = "Create and manage Linux desktop shortcuts without writing .deskto
 LICENSE_ID = "MIT"
 
 GITHUB_OWNER = "RonZApter"
-GITHUB_REPO = "desktop-shortcut-manager"
+GITHUB_REPO = "linux-desktop-shortcut-easy"
 HOMEPAGE = f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}"
 BUG_URL = f"{HOMEPAGE}/issues"
 SOURCE_URL = HOMEPAGE

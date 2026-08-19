@@ -69,7 +69,7 @@ Priority: optional
 Architecture: $ARCH
 Depends: python3 (>= 3.8), python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-glib-2.0
 Maintainer: Apter <https://github.com/RonZApter>
-Homepage: https://github.com/RonZApter/desktop-shortcut-manager
+Homepage: https://github.com/RonZApter/linux-desktop-shortcut-easy
 Description: Create and manage Linux desktop shortcuts
  Desktop Shortcut Manager adds application icons to the desktop without
  writing .desktop files by hand. It is free, open source and has no ads.

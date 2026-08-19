@@ -4,7 +4,7 @@ Do not spam. Create accounts only if you own them. Wait for a tagged GitHub rele
 
 ## GitHub
 
-- [ ] Create public repository `RonZApter/desktop-shortcut-manager`
+- [x] Public repository `RonZApter/linux-desktop-shortcut-easy`
 - [ ] Push `main`
 - [ ] Enable GitHub Sponsors on `RonZApter` if you want donations
 - [ ] Enable GitHub Pages from `/docs/pages` or the `docs/pages` folder on `main`

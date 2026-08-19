@@ -25,17 +25,17 @@
     </p>
   </description>
   <launchable type="desktop-id">io.github.ronzapter.DesktopShortcutManager.desktop</launchable>
-  <url type="homepage">https://github.com/RonZApter/desktop-shortcut-manager</url>
-  <url type="bugtracker">https://github.com/RonZApter/desktop-shortcut-manager/issues</url>
+  <url type="homepage">https://github.com/RonZApter/linux-desktop-shortcut-easy</url>
+  <url type="bugtracker">https://github.com/RonZApter/linux-desktop-shortcut-easy/issues</url>
   <url type="donation">https://github.com/sponsors/RonZApter</url>
-  <url type="vcs-browser">https://github.com/RonZApter/desktop-shortcut-manager</url>
+  <url type="vcs-browser">https://github.com/RonZApter/linux-desktop-shortcut-easy</url>
   <provides>
     <binary>desktop-shortcut-manager</binary>
     <binary>add-to-desktop</binary>
   </provides>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/RonZApter/desktop-shortcut-manager/main/assets/screenshots/main-window.png</image>
+      <image>https://raw.githubusercontent.com/RonZApter/linux-desktop-shortcut-easy/main/assets/screenshots/main-window.png</image>
       <caption>Installed applications with Add to Desktop and Remove from Desktop actions</caption>
     </screenshot>
   </screenshots>

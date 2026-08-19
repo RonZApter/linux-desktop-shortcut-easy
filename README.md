@@ -19,8 +19,8 @@ A simple Linux utility that makes creating and managing desktop shortcuts easy.
 ## Installation
 
 ```bash
-git clone https://github.com/RonZApter/desktop-shortcut-manager.git
-cd desktop-shortcut-manager
+git clone https://github.com/RonZApter/linux-desktop-shortcut-easy.git
+cd linux-desktop-shortcut-easy
 ./install.sh
 ```
 
@@ -61,7 +61,7 @@ From the cloned folder:
 
 ## Report a bug
 
-https://github.com/RonZApter/desktop-shortcut-manager/issues
+https://github.com/RonZApter/linux-desktop-shortcut-easy/issues
 
 ## Support / Donate
 
