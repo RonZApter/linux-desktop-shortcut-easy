@@ -28,7 +28,15 @@ mkdir -p "$APP_DIR" "$BIN_DIR" "$DATA_HOME/applications"
 
 install -m 0755 "$ROOT/dsm.py" "$APP_DIR/dsm.py"
 install -m 0755 "$ROOT/manager.py" "$APP_DIR/manager.py"
+install -m 0644 "$ROOT/meta.py" "$APP_DIR/meta.py"
 install -m 0755 "$ROOT/uninstall.sh" "$APP_DIR/uninstall.sh"
+
+ICON_SRC="$ROOT/data/icons/io.github.ronzapter.DesktopShortcutManager.svg"
+ICON_DIR="$DATA_HOME/icons/hicolor/scalable/apps"
+mkdir -p "$ICON_DIR"
+if [[ -f "$ICON_SRC" ]]; then
+  install -m 0644 "$ICON_SRC" "$ICON_DIR/io.github.ronzapter.DesktopShortcutManager.svg"
+fi
 
 cat > "$BIN_DIR/add-to-desktop" <<EOF
 #!/usr/bin/env bash
@@ -39,23 +47,15 @@ cat > "$BIN_DIR/desktop-shortcut-manager" <<EOF
 #!/usr/bin/env bash
 exec python3 "$APP_DIR/manager.py" "\$@"
 EOF
-
 chmod 0755 "$BIN_DIR/add-to-desktop" "$BIN_DIR/desktop-shortcut-manager"
 
-cat > "$DATA_HOME/applications/desktop-shortcut-manager.desktop" <<EOF
-[Desktop Entry]
-Type=Application
-Version=1.0
-Name=Desktop Shortcut Manager
-Comment=Add or remove application icons on the desktop
-Exec=$BIN_DIR/desktop-shortcut-manager
-Icon=user-desktop
-Terminal=false
-Categories=Utility;GTK;
-StartupNotify=true
-Keywords=desktop;shortcut;launcher;icon;
-EOF
-chmod 0644 "$DATA_HOME/applications/desktop-shortcut-manager.desktop"
+DESKTOP_SRC="$ROOT/data/io.github.ronzapter.DesktopShortcutManager.desktop"
+sed "s|^Exec=.*|Exec=$BIN_DIR/desktop-shortcut-manager|" "$DESKTOP_SRC" \
+  > "$DATA_HOME/applications/io.github.ronzapter.DesktopShortcutManager.desktop"
+cp "$DATA_HOME/applications/io.github.ronzapter.DesktopShortcutManager.desktop" \
+  "$DATA_HOME/applications/desktop-shortcut-manager.desktop"
+chmod 0644 "$DATA_HOME/applications/io.github.ronzapter.DesktopShortcutManager.desktop" \
+  "$DATA_HOME/applications/desktop-shortcut-manager.desktop"
 
 install_script() {
   local dest_dir="$1"

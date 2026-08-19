@@ -8,6 +8,8 @@ BIN_DIR="${XDG_BIN_HOME:-$HOME/.local/bin}"
 
 rm -f "$BIN_DIR/add-to-desktop" "$BIN_DIR/desktop-shortcut-manager"
 rm -f "$DATA_HOME/applications/desktop-shortcut-manager.desktop"
+rm -f "$DATA_HOME/applications/io.github.ronzapter.DesktopShortcutManager.desktop"
+rm -f "$DATA_HOME/icons/hicolor/scalable/apps/io.github.ronzapter.DesktopShortcutManager.svg"
 rm -f "$DATA_HOME/nautilus/scripts/Add to Desktop"
 rm -f "$DATA_HOME/nemo/scripts/Add to Desktop"
 rm -f "$CONFIG_HOME/caja/scripts/Add to Desktop"

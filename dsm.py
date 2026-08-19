@@ -13,8 +13,9 @@ import sys
 import time
 from pathlib import Path
 
+from meta import APP_NAME, VERSION
+
 APP_ID_KEY = "X-DSM-Id"
-VERSION = "1.0.0"
 
 try:
     import gi
@@ -83,7 +84,7 @@ def desktop_dir() -> Path:
 def notify(title: str, body: str) -> None:
     if shutil.which("notify-send"):
         subprocess.run(
-            ["notify-send", "--app-name=Add to Desktop", title, body],
+                    ["notify-send", f"--app-name={APP_NAME}", title, body],
             check=False,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
@@ -127,10 +128,15 @@ def _keyfile_string(kf, key: str, locale: bool = False) -> str | None:
 
 
 def mark_trusted(path: Path) -> None:
+    """Make a launcher executable. Apply GNOME trusted metadata only when needed."""
     mode = path.stat().st_mode
     path.chmod(mode | 0o111)
 
-    retries = 3 if gnome_like() else 1
+    # KDE, XFCE and most other desktops only need the executable bit.
+    if not gnome_like():
+        return
+
+    retries = 3
     if HAS_GI:
         gfile = Gio.File.new_for_path(str(path))
         for _ in range(retries):
@@ -143,8 +149,7 @@ def mark_trusted(path: Path) -> None:
                 )
             except Exception:
                 break
-            if retries > 1:
-                time.sleep(0.1)
+            time.sleep(0.1)
 
     if shutil.which("gio"):
         subprocess.run(

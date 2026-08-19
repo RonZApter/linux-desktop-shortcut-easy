@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-gi python3-gi-cairo gir1.2-gtk-3.0 desktop-file-utils appstream
+      - name: Compile and smoke tests
+        run: |
+          python3 -m py_compile dsm.py manager.py meta.py
+          python3 dsm.py --version
+          python3 tests/test_smoke.py
+      - name: Validate desktop and AppStream metadata
+        run: |
+          desktop-file-validate data/io.github.ronzapter.DesktopShortcutManager.desktop
+          appstreamcli validate --no-net data/io.github.ronzapter.DesktopShortcutManager.metainfo.xml || appstreamcli validate data/io.github.ronzapter.DesktopShortcutManager.metainfo.xml
+
+  deb:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build DEB
+        run: |
+          chmod +x packaging/build-deb.sh
+          ./packaging/build-deb.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debian-package
+          path: dist/*.deb

@@ -1,0 +1,27 @@
+# Maintainer: Apter <https://github.com/RonZApter>
+pkgname=desktop-shortcut-manager
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Create and manage Linux desktop shortcuts"
+arch=('any')
+url="https://github.com/RonZApter/desktop-shortcut-manager"
+license=('MIT')
+depends=('python' 'python-gobject' 'gtk3')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm644 dsm.py "$pkgdir/usr/share/$pkgname/dsm.py"
+  install -Dm644 manager.py "$pkgdir/usr/share/$pkgname/manager.py"
+  install -Dm644 meta.py "$pkgdir/usr/share/$pkgname/meta.py"
+  install -Dm644 data/io.github.ronzapter.DesktopShortcutManager.desktop \
+    "$pkgdir/usr/share/applications/io.github.ronzapter.DesktopShortcutManager.desktop"
+  install -Dm644 data/io.github.ronzapter.DesktopShortcutManager.metainfo.xml \
+    "$pkgdir/usr/share/metainfo/io.github.ronzapter.DesktopShortcutManager.metainfo.xml"
+  install -Dm644 data/icons/io.github.ronzapter.DesktopShortcutManager.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.ronzapter.DesktopShortcutManager.svg"
+  install -Dm755 packaging/rpm/desktop-shortcut-manager.sh "$pkgdir/usr/bin/desktop-shortcut-manager"
+  install -Dm755 packaging/rpm/add-to-desktop.sh "$pkgdir/usr/bin/add-to-desktop"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

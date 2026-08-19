@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Desktop Shortcut Manager
+Comment=Create and manage Linux desktop shortcuts without writing .desktop files
+Exec=desktop-shortcut-manager
+Icon=io.github.ronzapter.DesktopShortcutManager
+Terminal=false
+Categories=Utility;GTK;Settings;DesktopSettings;
+StartupNotify=true
+Keywords=desktop;shortcut;launcher;icon;xdg;
+StartupWMClass=io.github.ronzapter.DesktopShortcutManager

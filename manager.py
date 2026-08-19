@@ -14,6 +14,7 @@ from gi.repository import Gio, GLib, Gtk
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dsm
+import meta
 
 
 def _fill_from_desktop(dialog: "CustomShortcutDialog", path: str) -> None:
@@ -145,7 +146,7 @@ class CustomShortcutDialog(Gtk.Dialog):
 
 class ManagerWindow(Gtk.ApplicationWindow):
     def __init__(self, app: Gtk.Application):
-        super().__init__(application=app, title="Desktop Shortcut Manager")
+        super().__init__(application=app, title=meta.APP_NAME)
         self.set_default_size(720, 640)
         self._apps = dsm.listed_apps()
 
@@ -154,11 +155,28 @@ class ManagerWindow(Gtk.ApplicationWindow):
 
         header = Gtk.HeaderBar()
         header.set_show_close_button(True)
-        header.set_title("Desktop Shortcut Manager")
+        header.set_title(meta.APP_NAME)
         new_btn = Gtk.Button(label="New shortcut")
         new_btn.get_style_context().add_class("suggested-action")
         new_btn.connect("clicked", self._open_custom)
         header.pack_start(new_btn)
+
+        menu_btn = Gtk.MenuButton()
+        menu_btn.set_tooltip_text("Menu")
+        menu = Gtk.Menu()
+        about_item = Gtk.MenuItem(label="About")
+        about_item.connect("activate", self._on_about)
+        support_item = Gtk.MenuItem(label="Support this project")
+        support_item.connect("activate", self._on_support)
+        bug_item = Gtk.MenuItem(label="Report a bug")
+        bug_item.connect("activate", lambda *_: self._open_url(meta.BUG_URL))
+        github_item = Gtk.MenuItem(label="GitHub")
+        github_item.connect("activate", lambda *_: self._open_url(meta.HOMEPAGE))
+        for item in (about_item, support_item, bug_item, github_item):
+            menu.append(item)
+        menu.show_all()
+        menu_btn.set_popup(menu)
+        header.pack_end(menu_btn)
         self.set_titlebar(header)
 
         self.search = Gtk.SearchEntry()
@@ -266,11 +284,57 @@ class ManagerWindow(Gtk.ApplicationWindow):
         dsm.remove_launcher(launcher)
         self._rebuild()
 
+    def _open_url(self, url: str) -> None:
+        if not url:
+            return
+        try:
+            Gtk.show_uri_on_window(self, url, 0)
+        except Exception:
+            Gio.AppInfo.launch_default_for_uri(url, None)
+
+    def _on_about(self, *_args) -> None:
+        dialog = Gtk.AboutDialog(transient_for=self, modal=True)
+        dialog.set_program_name(meta.APP_NAME)
+        dialog.set_version(meta.VERSION)
+        dialog.set_comments(meta.DESCRIPTION)
+        dialog.set_copyright(f"Developed by {meta.DEVELOPER}")
+        dialog.set_authors([meta.DEVELOPER])
+        try:
+            dialog.set_license_type(Gtk.License.MIT_X11)
+        except Exception:
+            dialog.set_license("MIT License")
+        dialog.set_website(meta.HOMEPAGE)
+        dialog.set_website_label("GitHub")
+        dialog.set_logo_icon_name(meta.APP_ID)
+        dialog.run()
+        dialog.destroy()
+
+    def _on_support(self, *_args) -> None:
+        text = (
+            f"{meta.APP_NAME} is free, open source, and has no ads or accounts.\n\n"
+            "Optional donations keep development going.\n\n"
+            f"GitHub Sponsors:\n{meta.SPONSORS_URL}"
+        )
+        if meta.KOFI_URL:
+            text += f"\n\nKo-fi / Buy Me a Coffee:\n{meta.KOFI_URL}"
+        dialog = Gtk.MessageDialog(
+            transient_for=self,
+            modal=True,
+            message_type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.CLOSE,
+            text="Support this project",
+        )
+        dialog.format_secondary_text(text)
+        github = dialog.add_button("GitHub Sponsors", Gtk.ResponseType.YES)
+        github.connect("clicked", lambda *_: self._open_url(meta.SPONSORS_URL))
+        dialog.run()
+        dialog.destroy()
+
 
 class ManagerApp(Gtk.Application):
     def __init__(self):
         super().__init__(
-            application_id="io.github.desktopshortcutmanager",
+            application_id=meta.APP_ID,
             flags=Gio.ApplicationFlags.FLAGS_NONE,
         )
 

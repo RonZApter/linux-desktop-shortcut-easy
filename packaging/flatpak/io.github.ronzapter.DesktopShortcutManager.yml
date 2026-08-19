@@ -1,0 +1,30 @@
+id: io.github.ronzapter.DesktopShortcutManager
+runtime: org.gnome.Platform
+runtime-version: "46"
+sdk: org.gnome.Sdk
+command: desktop-shortcut-manager
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --filesystem=xdg-desktop
+  - --filesystem=xdg-config/user-dirs.dirs:ro
+  - --filesystem=/usr/share/applications:ro
+  - --filesystem=~/.local/share/applications:ro
+  - --talk-name=org.freedesktop.Notifications
+modules:
+  - name: desktop-shortcut-manager
+    buildsystem: simple
+    build-commands:
+      - install -D -m 0644 dsm.py /app/share/desktop-shortcut-manager/dsm.py
+      - install -D -m 0644 manager.py /app/share/desktop-shortcut-manager/manager.py
+      - install -D -m 0644 meta.py /app/share/desktop-shortcut-manager/meta.py
+      - install -D -m 0644 data/io.github.ronzapter.DesktopShortcutManager.desktop /app/share/applications/io.github.ronzapter.DesktopShortcutManager.desktop
+      - install -D -m 0644 data/io.github.ronzapter.DesktopShortcutManager.metainfo.xml /app/share/metainfo/io.github.ronzapter.DesktopShortcutManager.metainfo.xml
+      - install -D -m 0644 data/icons/io.github.ronzapter.DesktopShortcutManager.svg /app/share/icons/hicolor/scalable/apps/io.github.ronzapter.DesktopShortcutManager.svg
+      - install -D -m 0755 packaging/flatpak/desktop-shortcut-manager.sh /app/bin/desktop-shortcut-manager
+      - install -D -m 0755 packaging/flatpak/add-to-desktop.sh /app/bin/add-to-desktop
+    sources:
+      - type: dir
+        path: ../..

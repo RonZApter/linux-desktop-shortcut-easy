@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ronzapter.DesktopShortcutManager</id>
+  <name>Desktop Shortcut Manager</name>
+  <summary>Create and manage Linux desktop shortcuts easily</summary>
+  <developer id="io.github.ronzapter">
+    <name>Apter</name>
+  </developer>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      Desktop Shortcut Manager is a small Linux utility that adds application
+      icons to your desktop without writing .desktop files by hand.
+    </p>
+    <p>
+      Browse installed apps, add or remove desktop launchers, or create a
+      custom shortcut with a name, command, icon and working directory.
+      File managers such as Files, Nemo, Caja, Dolphin, Thunar and PCManFM
+      can also send a file to the desktop through an Add to Desktop action.
+    </p>
+    <p>
+      The project is free, open source, has no advertisements and does not
+      require an account. Optional donations are welcome.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.ronzapter.DesktopShortcutManager.desktop</launchable>
+  <url type="homepage">https://github.com/RonZApter/desktop-shortcut-manager</url>
+  <url type="bugtracker">https://github.com/RonZApter/desktop-shortcut-manager/issues</url>
+  <url type="donation">https://github.com/sponsors/RonZApter</url>
+  <url type="vcs-browser">https://github.com/RonZApter/desktop-shortcut-manager</url>
+  <provides>
+    <binary>desktop-shortcut-manager</binary>
+    <binary>add-to-desktop</binary>
+  </provides>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/RonZApter/desktop-shortcut-manager/main/assets/screenshots/main-window.png</image>
+      <caption>Installed applications with Add to Desktop and Remove from Desktop actions</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="1.0.0" date="2026-08-19">
+      <description>
+        <p>First public release: add, remove and create desktop shortcuts on Linux.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>Utility</category>
+    <category>DesktopSettings</category>
+  </categories>
+  <keywords>
+    <keyword>desktop</keyword>
+    <keyword>shortcut</keyword>
+    <keyword>launcher</keyword>
+    <keyword>icons</keyword>
+  </keywords>
+</component>
