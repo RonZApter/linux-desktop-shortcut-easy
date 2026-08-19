@@ -13,7 +13,7 @@ Do not spam. Create accounts only if you own them. Wait for a tagged GitHub rele
 
 ## Packages
 
-- [ ] DEB: attach `desktop-shortcut-manager_1.0.0_amd64.deb`
+- [ ] DEB: attach `desktop-shortcut-manager_1.0.1_amd64.deb`
 - [ ] AppImage: attach if `appimagetool` produced one; otherwise ship the AppDir runner and note host `python3-gi`
 - [ ] Flatpak: test locally, then open a Flathub submission PR (may be delayed — this app writes host desktop files)
 - [ ] RPM: build on Fedora/openSUSE when convenient; spec is in `packaging/rpm/`

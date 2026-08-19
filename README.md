@@ -18,6 +18,16 @@ A simple Linux utility that makes creating and managing desktop shortcuts easy.
 
 ## Installation
 
+### Option 1: Debian / Ubuntu package
+
+Download the `.deb` from [Releases](https://github.com/RonZApter/linux-desktop-shortcut-easy/releases), then:
+
+```bash
+sudo apt install ./desktop-shortcut-manager_*_amd64.deb
+```
+
+### Option 2: Install from source
+
 ```bash
 git clone https://github.com/RonZApter/linux-desktop-shortcut-easy.git
 cd linux-desktop-shortcut-easy
@@ -26,14 +36,6 @@ cd linux-desktop-shortcut-easy
 
 This installs for your user only. Root is not required.
 
-Then open **Desktop Shortcut Manager** from the application menu, or run:
-
-```bash
-desktop-shortcut-manager
-```
-
-## Requirements
-
 On Ubuntu, if the installer reports missing libraries:
 
 ```bash
@@ -41,6 +43,14 @@ sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-glib-2.0
 ```
 
 Then run `./install.sh` again.
+
+After either method, open **Desktop Shortcut Manager** from the application menu, or run:
+
+```bash
+desktop-shortcut-manager
+```
+
+The App Drawer shows one entry: **Desktop Shortcut Manager**.
 
 ## Usage
 
@@ -53,7 +63,13 @@ Existing desktop shortcuts are not deleted when you uninstall the app.
 
 ## Uninstall
 
-From the cloned folder:
+Debian / Ubuntu package:
+
+```bash
+sudo apt remove desktop-shortcut-manager
+```
+
+Source install, from the cloned folder:
 
 ```bash
 ./uninstall.sh

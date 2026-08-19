@@ -78,6 +78,8 @@ EOF
 cat > "$STAGE/DEBIAN/postinst" <<'EOF'
 #!/bin/sh
 set -e
+# Obsolete alias from 1.0.0 source/package installs; it appeared as Accessories.
+rm -f /usr/share/applications/desktop-shortcut-manager.desktop
 if command -v update-desktop-database >/dev/null; then
   update-desktop-database -q /usr/share/applications || true
 fi
@@ -87,6 +89,19 @@ fi
 exit 0
 EOF
 chmod 0755 "$STAGE/DEBIAN/postinst"
+
+cat > "$STAGE/DEBIAN/postrm" <<'EOF'
+#!/bin/sh
+set -e
+if command -v update-desktop-database >/dev/null; then
+  update-desktop-database -q /usr/share/applications || true
+fi
+if command -v gtk-update-icon-cache >/dev/null; then
+  gtk-update-icon-cache -q /usr/share/icons/hicolor || true
+fi
+exit 0
+EOF
+chmod 0755 "$STAGE/DEBIAN/postrm"
 
 SIZE="$(du -sk "$STAGE" | awk '{print $1}')"
 echo "Installed-Size: $SIZE" >> "$STAGE/DEBIAN/control"

@@ -1,5 +1,5 @@
 Name:           desktop-shortcut-manager
-Version:        1.0.0
+Version:        1.0.1
 Release:        1%{?dist}
 Summary:        Create and manage Linux desktop shortcuts
 License:        MIT
@@ -42,5 +42,7 @@ install -D -m 0755 packaging/rpm/add-to-desktop.sh %{buildroot}%{_bindir}/add-to
 %{_datadir}/icons/hicolor/scalable/apps/io.github.ronzapter.DesktopShortcutManager.svg
 
 %changelog
+* Wed Aug 19 2026 Apter <https://github.com/RonZApter> - 1.0.1-1
+- Install only one App Drawer launcher; remove the Accessories duplicate
 * Wed Aug 19 2026 Apter <https://github.com/RonZApter> - 1.0.0-1
 - Initial public package

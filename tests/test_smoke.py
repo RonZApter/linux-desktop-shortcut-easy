@@ -15,7 +15,7 @@ import meta
 
 def test_identity() -> None:
     assert meta.APP_NAME == "Desktop Shortcut Manager"
-    assert meta.VERSION == "1.0.0"
+    assert meta.VERSION == "1.0.1"
     assert meta.DEVELOPER == "Apter"
     assert meta.APP_ID.startswith("io.github.")
     assert " " not in meta.PACKAGE_NAME

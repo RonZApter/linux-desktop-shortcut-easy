@@ -79,24 +79,71 @@ pathlib.Path(wrapper).write_text(
 PY
 chmod 0755 "$BIN_DIR/add-to-desktop" "$BIN_DIR/desktop-shortcut-manager"
 
+# One App Drawer launcher only. Older installs also wrote an alias that GNOME
+# grouped into a separate "Accessories" folder.
+rm -f "$DATA_HOME/applications/desktop-shortcut-manager.desktop"
 python3 - "$ROOT/data/$DESKTOP_ID" "$BIN_DIR/desktop-shortcut-manager" \
-  "$DATA_HOME/applications/$DESKTOP_ID" \
-  "$DATA_HOME/applications/desktop-shortcut-manager.desktop" <<'PY'
+  "$DATA_HOME/applications/$DESKTOP_ID" <<'PY'
 import pathlib, sys
-src, exec_path, dest_id, dest_alias = sys.argv[1:5]
-text = pathlib.Path(src).read_text(encoding="utf-8")
+src, exec_path, dest_id = sys.argv[1:4]
 lines = []
-for line in text.splitlines():
+for line in pathlib.Path(src).read_text(encoding="utf-8").splitlines():
     if line.startswith("Exec="):
         lines.append(f"Exec={exec_path}")
     else:
         lines.append(line)
-out = "\n".join(lines) + "\n"
-pathlib.Path(dest_id).write_text(out, encoding="utf-8")
-pathlib.Path(dest_alias).write_text(out, encoding="utf-8")
+pathlib.Path(dest_id).write_text("\n".join(lines) + "\n", encoding="utf-8")
 PY
-chmod 0644 "$DATA_HOME/applications/$DESKTOP_ID" \
-  "$DATA_HOME/applications/desktop-shortcut-manager.desktop"
+chmod 0644 "$DATA_HOME/applications/$DESKTOP_ID"
+
+python3 - <<'PY'
+"""Drop obsolete alias IDs from GNOME app folders; remove empty Accessories."""
+import ast
+import subprocess
+
+OBSOLETE = {"desktop-shortcut-manager.desktop"}
+
+def gget(*args):
+    try:
+        return subprocess.check_output(["gsettings", "get", *args], text=True).strip()
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        return None
+
+def gset(*args):
+    subprocess.run(["gsettings", "set", *args], check=False)
+
+def parse_list(raw):
+    if not raw:
+        return []
+    if raw.startswith("@as"):
+        raw = raw[3:].strip()
+    return list(ast.literal_eval(raw))
+
+def folder_path(folder_id):
+    return f"org.gnome.desktop.app-folders.folder:/org/gnome/desktop/app-folders/folders/{folder_id}/"
+
+children_raw = gget("org.gnome.desktop.app-folders", "folder-children")
+if children_raw is None:
+    raise SystemExit(0)
+children = parse_list(children_raw)
+keep = []
+for folder_id in children:
+    key = folder_path(folder_id)
+    apps_raw = gget(key, "apps")
+    if apps_raw is None:
+        keep.append(folder_id)
+        continue
+    apps = [a for a in parse_list(apps_raw) if a not in OBSOLETE]
+    name_raw = gget(key, "name") or ""
+    name = ast.literal_eval(name_raw) if name_raw.startswith("'") or name_raw.startswith('"') else name_raw.strip("'")
+    if apps != parse_list(apps_raw):
+        gset(key, "apps", str(apps))
+    if not apps and name == "Accessories":
+        continue
+    keep.append(folder_id)
+if keep != children:
+    gset("org.gnome.desktop.app-folders", "folder-children", str(keep))
+PY
 
 install_script() {
   local dest_dir="$1"
