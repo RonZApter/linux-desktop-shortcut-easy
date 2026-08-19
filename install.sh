@@ -58,23 +58,6 @@ install -m 0644 "$ROOT/meta.py" "$APP_DIR/meta.py"
 install -m 0755 "$ROOT/uninstall.sh" "$APP_DIR/uninstall.sh"
 install -m 0644 "$ROOT/data/icons/$ICON_NAME" "$DATA_HOME/icons/hicolor/scalable/apps/$ICON_NAME"
 
-HICOLOR_INDEX="$DATA_HOME/icons/hicolor/index.theme"
-if [[ ! -f "$HICOLOR_INDEX" ]]; then
-  cat > "$HICOLOR_INDEX" <<'EOF'
-[Icon Theme]
-Name=Hicolor
-Comment=Local fallback icon theme
-Directories=scalable/apps
-
-[scalable/apps]
-Size=128
-Context=Applications
-Type=Scalable
-MinSize=1
-MaxSize=256
-EOF
-fi
-
 # Quote paths so homes with spaces keep working.
 python3 - "$BIN_DIR/add-to-desktop" "$APP_DIR/dsm.py" <<'PY'
 import pathlib, sys
@@ -226,10 +209,6 @@ if command -v update-desktop-database >/dev/null; then
   fi
 else
   warn "update-desktop-database is not installed; the app may appear in the menu after the next login"
-fi
-
-if command -v gtk-update-icon-cache >/dev/null && [[ -d "$DATA_HOME/icons/hicolor" ]]; then
-  gtk-update-icon-cache -f "$DATA_HOME/icons/hicolor" >/dev/null 2>&1 || warn "could not refresh the icon cache"
 fi
 
 [[ -x "$BIN_DIR/desktop-shortcut-manager" ]] || die "wrapper was not installed: $BIN_DIR/desktop-shortcut-manager"

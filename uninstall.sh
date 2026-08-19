@@ -43,9 +43,6 @@ fi
 if command -v update-desktop-database >/dev/null; then
   update-desktop-database "$DATA_HOME/applications" >/dev/null 2>&1 || true
 fi
-if command -v gtk-update-icon-cache >/dev/null && [[ -d "$DATA_HOME/icons/hicolor" ]]; then
-  gtk-update-icon-cache -f "$DATA_HOME/icons/hicolor" >/dev/null 2>&1 || true
-fi
 
 echo "Desktop Shortcut Manager was removed."
 echo "Shortcuts already on your desktop were not deleted."
