@@ -1,11 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Desktop Shortcut Manager">
-  <rect width="128" height="128" rx="24" fill="#2b6cb0"/>
-  <rect x="22" y="28" width="84" height="56" rx="8" fill="#edf2f7"/>
-  <rect x="30" y="36" width="28" height="28" rx="6" fill="#2b6cb0"/>
-  <rect x="64" y="36" width="34" height="10" rx="3" fill="#a0aec0"/>
-  <rect x="64" y="52" width="26" height="8" rx="3" fill="#cbd5e0"/>
-  <rect x="52" y="84" width="24" height="8" rx="2" fill="#edf2f7"/>
-  <rect x="40" y="92" width="48" height="8" rx="2" fill="#cbd5e0"/>
-  <circle cx="96" cy="96" r="22" fill="#38a169"/>
-  <path d="M96 84 v24 M84 96 h24" stroke="#edf2f7" stroke-width="6" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="bg" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5ba3ee"/>
+      <stop offset="1" stop-color="#1d4f96"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="32" y1="28" x2="96" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9e2ec"/>
+    </linearGradient>
+    <filter id="soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f2744" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <circle cx="64" cy="64" r="64" fill="url(#bg)"/>
+  <g filter="url(#soft)">
+    <rect x="27" y="28" width="74" height="52" rx="8" fill="url(#screen)"/>
+    <rect x="33" y="34" width="22" height="22" rx="6" fill="#1d4f96"/>
+    <rect x="33" y="60" width="22" height="14" rx="4" fill="#2f855a"/>
+    <rect x="60" y="34" width="34" height="8" rx="4" fill="#a0aec0"/>
+    <rect x="60" y="46" width="28" height="7" rx="3.5" fill="#cbd5e0"/>
+    <rect x="60" y="57" width="32" height="7" rx="3.5" fill="#cbd5e0"/>
+    <rect x="59" y="80" width="10" height="8" rx="2" fill="#edf2f7"/>
+    <rect x="42" y="88" width="44" height="7" rx="3.5" fill="#edf2f7"/>
+  </g>
+  <circle cx="96" cy="97" r="23" fill="#276749"/>
+  <circle cx="96" cy="95" r="21" fill="#38a169"/>
+  <path d="M96 84.5 v21 M85.5 95 h21" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
 </svg>

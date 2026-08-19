@@ -64,6 +64,9 @@ if keep != children:
     gset("org.gnome.desktop.app-folders", "folder-children", str(keep))
 PY
 rm -f "$DATA_HOME/icons/hicolor/scalable/apps/$APP_ID.svg"
+rm -f "$DATA_HOME/icons/hicolor/48x48/apps/$APP_ID.png"
+rm -f "$DATA_HOME/icons/hicolor/128x128/apps/$APP_ID.png"
+rm -f "$DATA_HOME/icons/hicolor/256x256/apps/$APP_ID.png"
 rm -f "$DATA_HOME/nautilus/scripts/Add to Desktop"
 rm -f "$DATA_HOME/nemo/scripts/Add to Desktop"
 rm -f "$CONFIG_HOME/caja/scripts/Add to Desktop"

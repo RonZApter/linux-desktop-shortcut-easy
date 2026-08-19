@@ -47,16 +47,18 @@ require_file "$ROOT/manager.py"
 require_file "$ROOT/meta.py"
 require_file "$ROOT/uninstall.sh"
 require_file "$ROOT/data/icons/$ICON_NAME"
+require_file "$ROOT/data/icons/48x48.png"
+require_file "$ROOT/data/icons/128x128.png"
+require_file "$ROOT/data/icons/256x256.png"
+require_file "$ROOT/packaging/install-hicolor-icons.sh"
 require_file "$ROOT/data/$DESKTOP_ID"
 
-mkdir -p "$APP_DIR" "$BIN_DIR" "$DATA_HOME/applications" \
-  "$DATA_HOME/icons/hicolor/scalable/apps"
-
+mkdir -p "$APP_DIR" "$BIN_DIR" "$DATA_HOME/applications"
 install -m 0755 "$ROOT/dsm.py" "$APP_DIR/dsm.py"
 install -m 0755 "$ROOT/manager.py" "$APP_DIR/manager.py"
 install -m 0644 "$ROOT/meta.py" "$APP_DIR/meta.py"
 install -m 0755 "$ROOT/uninstall.sh" "$APP_DIR/uninstall.sh"
-install -m 0644 "$ROOT/data/icons/$ICON_NAME" "$DATA_HOME/icons/hicolor/scalable/apps/$ICON_NAME"
+bash "$ROOT/packaging/install-hicolor-icons.sh" "$DATA_HOME"
 
 # Quote paths so homes with spaces keep working.
 python3 - "$BIN_DIR/add-to-desktop" "$APP_DIR/dsm.py" <<'PY'

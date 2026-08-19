@@ -1,5 +1,5 @@
 Name:           desktop-shortcut-manager
-Version:        1.0.1
+Version:        1.0.2
 Release:        1%{?dist}
 Summary:        Create and manage Linux desktop shortcuts
 License:        MIT
@@ -26,8 +26,7 @@ install -D -m 0644 data/io.github.ronzapter.DesktopShortcutManager.desktop \
   %{buildroot}%{_datadir}/applications/io.github.ronzapter.DesktopShortcutManager.desktop
 install -D -m 0644 data/io.github.ronzapter.DesktopShortcutManager.metainfo.xml \
   %{buildroot}%{_datadir}/metainfo/io.github.ronzapter.DesktopShortcutManager.metainfo.xml
-install -D -m 0644 data/icons/io.github.ronzapter.DesktopShortcutManager.svg \
-  %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/io.github.ronzapter.DesktopShortcutManager.svg
+bash packaging/install-hicolor-icons.sh %{buildroot}%{_datadir}
 install -D -m 0755 packaging/rpm/desktop-shortcut-manager.sh %{buildroot}%{_bindir}/desktop-shortcut-manager
 install -D -m 0755 packaging/rpm/add-to-desktop.sh %{buildroot}%{_bindir}/add-to-desktop
 
@@ -39,9 +38,11 @@ install -D -m 0755 packaging/rpm/add-to-desktop.sh %{buildroot}%{_bindir}/add-to
 %{_datadir}/%{name}/
 %{_datadir}/applications/io.github.ronzapter.DesktopShortcutManager.desktop
 %{_datadir}/metainfo/io.github.ronzapter.DesktopShortcutManager.metainfo.xml
-%{_datadir}/icons/hicolor/scalable/apps/io.github.ronzapter.DesktopShortcutManager.svg
+%{_datadir}/icons/hicolor/*/apps/io.github.ronzapter.DesktopShortcutManager.*
 
 %changelog
+* Wed Aug 19 2026 Apter <https://github.com/RonZApter> - 1.0.2-1
+- Add a circular app icon in SVG and PNG sizes
 * Wed Aug 19 2026 Apter <https://github.com/RonZApter> - 1.0.1-1
 - Install only one App Drawer launcher; remove the Accessories duplicate
 * Wed Aug 19 2026 Apter <https://github.com/RonZApter> - 1.0.0-1

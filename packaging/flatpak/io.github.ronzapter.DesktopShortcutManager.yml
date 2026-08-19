@@ -23,6 +23,9 @@ modules:
       - install -D -m 0644 data/io.github.ronzapter.DesktopShortcutManager.desktop /app/share/applications/io.github.ronzapter.DesktopShortcutManager.desktop
       - install -D -m 0644 data/io.github.ronzapter.DesktopShortcutManager.metainfo.xml /app/share/metainfo/io.github.ronzapter.DesktopShortcutManager.metainfo.xml
       - install -D -m 0644 data/icons/io.github.ronzapter.DesktopShortcutManager.svg /app/share/icons/hicolor/scalable/apps/io.github.ronzapter.DesktopShortcutManager.svg
+      - install -D -m 0644 data/icons/48x48.png /app/share/icons/hicolor/48x48/apps/io.github.ronzapter.DesktopShortcutManager.png
+      - install -D -m 0644 data/icons/128x128.png /app/share/icons/hicolor/128x128/apps/io.github.ronzapter.DesktopShortcutManager.png
+      - install -D -m 0644 data/icons/256x256.png /app/share/icons/hicolor/256x256/apps/io.github.ronzapter.DesktopShortcutManager.png
       - install -D -m 0755 packaging/flatpak/desktop-shortcut-manager.sh /app/bin/desktop-shortcut-manager
       - install -D -m 0755 packaging/flatpak/add-to-desktop.sh /app/bin/add-to-desktop
     sources:

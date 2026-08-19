@@ -19,10 +19,10 @@ mkdir -p "$STAGE/DEBIAN" \
   "$STAGE/usr/share/doc/$PKG" \
   "$STAGE/usr/share/kio/servicemenus"
 
+bash "$ROOT/packaging/install-hicolor-icons.sh" "$STAGE/usr/share"
 install -m 0644 "$ROOT/dsm.py" "$STAGE/usr/share/$PKG/dsm.py"
 install -m 0644 "$ROOT/manager.py" "$STAGE/usr/share/$PKG/manager.py"
 install -m 0644 "$ROOT/meta.py" "$STAGE/usr/share/$PKG/meta.py"
-install -m 0644 "$ROOT/data/icons/$APP_ID.svg" "$STAGE/usr/share/icons/hicolor/scalable/apps/$APP_ID.svg"
 install -m 0644 "$ROOT/data/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 install -m 0644 "$ROOT/data/$APP_ID.metainfo.xml" "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 install -m 0644 "$ROOT/LICENSE" "$STAGE/usr/share/doc/$PKG/copyright"

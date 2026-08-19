@@ -10,16 +10,15 @@ APPDIR="$DIST/DesktopShortcutManager.AppDir"
 rm -rf "$APPDIR"
 mkdir -p "$APPDIR/usr/share/desktop-shortcut-manager" \
   "$APPDIR/usr/share/applications" \
-  "$APPDIR/usr/share/icons/hicolor/scalable/apps" \
   "$APPDIR/usr/bin"
 
 install -m 0644 "$ROOT/dsm.py" "$APPDIR/usr/share/desktop-shortcut-manager/dsm.py"
 install -m 0644 "$ROOT/manager.py" "$APPDIR/usr/share/desktop-shortcut-manager/manager.py"
 install -m 0644 "$ROOT/meta.py" "$APPDIR/usr/share/desktop-shortcut-manager/meta.py"
-install -m 0644 "$ROOT/data/icons/$APP_ID.svg" "$APPDIR/usr/share/icons/hicolor/scalable/apps/$APP_ID.svg"
+bash "$ROOT/packaging/install-hicolor-icons.sh" "$APPDIR/usr/share"
 install -m 0644 "$ROOT/data/$APP_ID.desktop" "$APPDIR/usr/share/applications/$APP_ID.desktop"
 ln -sf "usr/share/applications/$APP_ID.desktop" "$APPDIR/$APP_ID.desktop"
-ln -sf "usr/share/icons/hicolor/scalable/apps/$APP_ID.svg" "$APPDIR/$APP_ID.svg"
+ln -sf "usr/share/icons/hicolor/128x128/apps/$APP_ID.png" "$APPDIR/$APP_ID.png"
 
 cat > "$APPDIR/AppRun" <<'EOF'
 #!/usr/bin/env bash

@@ -148,6 +148,7 @@ class ManagerWindow(Gtk.ApplicationWindow):
     def __init__(self, app: Gtk.Application):
         super().__init__(application=app, title=meta.APP_NAME)
         self.set_default_size(720, 640)
+        self.set_icon_name(meta.APP_ID)
         self._apps = dsm.listed_apps()
 
         outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
@@ -355,6 +356,7 @@ def main() -> int:
     except ValueError:
         print("error: GTK 3 (gir1.2-gtk-3.0) is required.", file=sys.stderr)
         return 1
+    Gtk.Window.set_default_icon_name(meta.APP_ID)
     return ManagerApp().run(sys.argv)
 
 

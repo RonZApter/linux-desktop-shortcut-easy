@@ -40,6 +40,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.0.2" date="2026-08-19">
+      <description>
+        <p>Add a dedicated circular application icon for the App Drawer, window, and About dialog.</p>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-08-19">
       <description>
         <p>Fix a duplicate App Drawer entry: only Desktop Shortcut Manager is installed, not a separate Accessories launcher.</p>
